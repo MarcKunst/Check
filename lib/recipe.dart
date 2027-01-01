@@ -11,8 +11,11 @@ class Recipe {
 }
 
 class RecipeError implements Exception {
-  const RecipeError(this.message);
+  const RecipeError(this.message, {this.refused = false});
   final String message;
+
+  /// De site geeft de pagina niet aan apps. In een gewone browser lukt het dan meestal wel.
+  final bool refused;
 }
 
 /// Haalt de pagina rechtstreeks op vanaf je telefoon. Er zit geen server tussen.
@@ -32,20 +35,22 @@ Future<Recipe> fetchRecipe(Uri link) async {
   return recipe;
 }
 
+/// Altijd versleuteld, behalve in de emulatortest.
+Uri secure(Uri link) => emulator == '' ? link.replace(scheme: 'https') : link;
+
 Future<String> _download(Uri link) async {
   final client = HttpClient()
     ..connectionTimeout = const Duration(seconds: 12)
     ..userAgent = 'Mozilla/5.0 (Linux; Android 15) Check/1.0 (boodschappenlijst)';
   try {
-    // Altijd versleuteld, behalve in de emulatortest.
-    final request =
-        await client.getUrl(emulator == '' ? link.replace(scheme: 'https') : link);
+    final request = await client.getUrl(secure(link));
     request.headers
       ..set('accept', 'text/html,application/xhtml+xml')
       ..set('accept-language', 'nl,en;q=0.7');
     final response = await request.close();
     if (response.statusCode != 200) {
-      throw RecipeError('Deze site laat Check de pagina niet ophalen (${response.statusCode}).');
+      throw RecipeError('Deze site laat Check de pagina niet ophalen (${response.statusCode}).',
+          refused: true);
     }
     final bytes = <int>[];
     await for (final chunk in response) {

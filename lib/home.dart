@@ -170,14 +170,19 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
                                 button: 'Winkel toevoegen',
                                 onTap: () => editShop(context),
                               )
-                            : typing
-                                ? _suggestions(store, shop)
-                                : PageView.builder(
+                            : Stack(children: [
+                                // Blijft onder de suggesties bestaan, anders vergeet hij de winkel.
+                                Offstage(
+                                  offstage: typing,
+                                  child: PageView.builder(
                                     controller: _pages,
                                     itemCount: store.shops.length,
                                     onPageChanged: (i) => setState(() => _page = i),
                                     itemBuilder: (_, i) => _list(store, store.shops[i]),
                                   ),
+                                ),
+                                if (typing) _suggestions(store, shop),
+                              ]),
               ),
               if (shop != null && store.problem == null) _inputBar(store, shop),
             ]),
@@ -206,7 +211,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
                       shop: s,
                       count: store.open(s.id).length,
                       selected: s.id == shop?.id,
-                      onTap: () => s.id == shop?.id ? null : _tapTab(i),
+                      onTap: () => _goTo(i),
                       onLongPress: () => editShop(context, s),
                     ),
                 ]),
@@ -224,19 +229,6 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
         ),
       ),
     ]);
-  }
-
-  void _tapTab(int i) {
-    if (_pages.hasClients) {
-      _goTo(i);
-    } else {
-      // Tijdens het typen zie je suggesties in plaats van de lijstjes.
-      _input.clear();
-      setState(() => _page = i);
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_pages.hasClients) _pages.jumpToPage(i);
-      });
-    }
   }
 
   Widget _menu(Store store, Shop? shop) => PopupMenuButton<VoidCallback>(

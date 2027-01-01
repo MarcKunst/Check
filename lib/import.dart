@@ -36,6 +36,9 @@ class _ImportPageState extends State<ImportPage> {
   String _title = '';
   String? _error;
   bool _loading = false;
+
+  /// De pagina die niet te lezen was.
+  Uri? _link;
   List<_Line>? _lines;
 
   @override
@@ -69,19 +72,30 @@ class _ImportPageState extends State<ImportPage> {
     try {
       final recipe = await widget.fetch(link);
       if (!mounted) return;
-      _show([
-        for (final l in recipe.lines)
-          ?parseEntry(l, recipe: true)
-      ], recipe.title);
+      _showRecipe(recipe);
     } on RecipeError catch (e) {
+      if (e.refused && await _open(link)) return;
       if (!mounted) return;
       _text.clear();
+      _link = link;
       setState(() => _error =
           '${e.message} Kopieer de ingrediënten van de pagina en plak ze hieronder, dan lukt het ook.');
     } finally {
       if (mounted) setState(() => _loading = false);
     }
   }
+
+  /// Opent de pagina in Check zelf. Zodra het recept er staat, sluit die vanzelf.
+  Future<bool> _open(Uri link) async {
+    final html = await Store.channel.invokeMethod<String>('browse', '${secure(link)}');
+    final recipe = html == null ? null : parseRecipe(html);
+    if (recipe == null || !mounted) return false;
+    _showRecipe(recipe);
+    return true;
+  }
+
+  void _showRecipe(Recipe recipe) =>
+      _show([for (final l in recipe.lines) ?parseEntry(l, recipe: true)], recipe.title);
 
   void _show(List<Entry> entries, String title) {
     final store = StoreScope.read(context);
@@ -175,6 +189,8 @@ class _ImportPageState extends State<ImportPage> {
         onPressed: _text.text.trim().isEmpty ? _paste : _read,
         child: Text(_text.text.trim().isEmpty ? 'Plakken' : 'Verder'),
       ),
+      if (_link case final link?)
+        TextButton(onPressed: () => _open(link), child: const Text('Pagina bekijken')),
     ]);
   }
 
@@ -239,24 +255,26 @@ class _ImportPageState extends State<ImportPage> {
               ),
               if (l.on && store.shops.length > 1)
                 PopupMenuButton<Shop>(
-                  tooltip: 'Winkel voor ${l.entry.name}: ${l.shop.name}',
+                  tooltip: '',
                   onSelected: (s) => setState(() => l.shop = s),
                   itemBuilder: (_) => [
                     for (final s in store.shops) PopupMenuItem(value: s, child: Text(s.name)),
                   ],
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 48),
-                    alignment: Alignment.center,
-                    padding: const EdgeInsets.only(left: 4, right: 16),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: shopColor(l.shop.color),
-                        borderRadius: BorderRadius.circular(8),
+                  child: Semantics(
+                    label: 'Winkel voor ${l.entry.name}: ${l.shop.name}',
+                    excludeSemantics: true,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 10, 16, 10),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: shopColor(l.shop.color),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(l.shop.name,
+                            style: text.bodySmall
+                                ?.copyWith(color: Colors.white, fontWeight: FontWeight.w600)),
                       ),
-                      child: Text(l.shop.name,
-                          style: text.bodySmall
-                              ?.copyWith(color: Colors.white, fontWeight: FontWeight.w600)),
                     ),
                   ),
                 ),
