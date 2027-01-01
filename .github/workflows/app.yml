@@ -109,6 +109,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -143,6 +145,14 @@ jobs:
         with:
           name: e2e
           path: shots
+      # TIJDELIJK: beelden op een losse branch
+      - if: always()
+        working-directory: shots
+        run: |
+          git init -q -b e2e-beelden
+          git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "Beelden van de emulatortest"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" e2e-beelden
 
   # Alles wat op main komt en de test haalt, is een update voor de app op je telefoon.
   release:

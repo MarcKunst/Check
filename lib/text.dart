@@ -100,6 +100,11 @@ Entry? parseEntry(String line, {bool recipe = false}) {
     }
   }
 
+  if (recipe) {
+    // Anders telt "klein blikje" niet als hoeveelheid.
+    s = s.replaceFirst(
+        RegExp(r'^kleine?\s+(?=blik|pot|bos|hand|scheut)', caseSensitive: false), '');
+  }
   var qty = '';
   // 0.0 bier is geen hoeveelheid.
   final front = RegExp(r'^0[.,]0').hasMatch(s) ? null : _front.firstMatch(s);

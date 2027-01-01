@@ -10,6 +10,7 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     private var channel: MethodChannel? = null
     private var updater: Updater? = null
+    private var browsing: MethodChannel.Result? = null
 
     private val prefs get() = getSharedPreferences("check", Context.MODE_PRIVATE)
 
@@ -35,6 +36,16 @@ class MainActivity : FlutterActivity() {
                             .putExtra(Intent.EXTRA_TEXT, call.arguments as String)
                         startActivity(Intent.createChooser(send, null))
                         result.success(null)
+                    }
+                    "browse" -> {
+                        browsing?.success(null)
+                        browsing = result
+                        @Suppress("DEPRECATION")
+                        startActivityForResult(
+                            Intent(this@MainActivity, BrowserActivity::class.java)
+                                .putExtra(BrowserActivity.LINK, call.arguments as String),
+                            BROWSE,
+                        )
                     }
                     "takeShared" -> result.success(takeShared())
                     else -> result.notImplemented()
@@ -71,5 +82,13 @@ class MainActivity : FlutterActivity() {
         @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)
         updater?.onActivityResult(requestCode)
+        if (requestCode == BROWSE) {
+            browsing?.success(data?.getStringExtra(BrowserActivity.FOUND))
+            browsing = null
+        }
+    }
+
+    private companion object {
+        const val BROWSE = 9
     }
 }

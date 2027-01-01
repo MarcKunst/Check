@@ -45,6 +45,7 @@ void main() {
     reads('2 bollen mozzarella', 'Mozzarella', '2 bollen', true);
     reads('olie + om in te vetten', 'Olie', '', true);
     reads('100 gr parmezaanse kaas, geraspt', 'Parmezaanse kaas', '100 g', true);
+    reads('klein blikje tomatenpuree', 'Tomatenpuree', 'blikje', true);
     reads('een handje basilicum', 'Basilicum', 'een handje', true);
 
     test('Emoji vooraan en achteraan', () {
@@ -110,6 +111,7 @@ void main() {
     test('Voorraadkast', () {
       expect(inPantry('Zout en peper'), true);
       expect(inPantry('Olijfolie'), true);
+      expect(inPantry('Ovenschaal 26 x 20 cm'), true);
       expect(inPantry('Paprika'), false);
     });
   });

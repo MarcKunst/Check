@@ -375,7 +375,16 @@ def _():
 
 @step("Recept via een gedeelde link")
 def _():
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=UPDATES)
+    class Site(http.server.SimpleHTTPRequestHandler):
+        def do_GET(self):
+            # Sommige sites geven een pagina alleen aan een browser, niet aan een app.
+            if self.path == "/dicht.html":
+                if "Check/" in self.headers["User-Agent"]:
+                    return self.send_error(403)
+                self.path = "/recept.html"
+            return super().do_GET()
+
+    handler = functools.partial(Site, directory=UPDATES)
     server = http.server.ThreadingHTTPServer(("0.0.0.0", 8001), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     tap("Lidl", last=False)
@@ -393,6 +402,14 @@ def _():
     partner_sees("Lasagnebladen", qty="250 g", shop="dekamarkt")
     assert not [i for i in partner("list") if i["name"] == "Zout"]
     shot("15-recept-in-lijst")
+
+
+@step("Recept van een site die apps weigert")
+def _():
+    share("http://10.0.2.2:8001/dicht.html")
+    see("Lasagne van oma", timeout=40)
+    tap("5 producten toevoegen")
+    partner_sees("Rundergehakt", qty="1000 g")
 
 
 @step("Lijst uit Google Keep met vinkjes")

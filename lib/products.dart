@@ -83,7 +83,7 @@ int? matchRank(String name, String query) {
 const _pantry = {
   'zout', 'zeezout', 'peper', 'en', 'of', 'zwarte', 'witte', 'versgemalen', 'vers', 'gemalen', //
   'snufje', 'water', 'warm', 'koud', 'kokend', 'lauw', 'lauwwarm', 'heet', 'olie', 'olijfolie', 'zonnebloemolie',
-  'bakolie', 'milde', 'extra', 'vierge', 'grof',
+  'bakolie', 'milde', 'extra', 'vierge', 'grof', 'ovenschaal', 'x', 'cm',
 };
 
 /// Dingen die je bijna altijd al in huis hebt. Die staan bij een recept eerst uit.

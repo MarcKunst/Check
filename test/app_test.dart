@@ -179,6 +179,21 @@ void main() {
       await tester.pump(const Duration(seconds: 6));
     });
 
+    testWidgets('Na het typen sta je nog bij dezelfde winkel', (tester) async {
+      final store = await open(tester);
+      await tester.tap(find.text('Nieuwe lijstjes beginnen'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Dekamarkt'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'brood');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Toevoegen'));
+      await tester.pumpAndSettle();
+      expect(store.open('dekamarkt').single.name, 'Brood');
+      expect(find.bySemanticsLabel('Afvinken: Brood'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 6));
+    });
+
     testWidgets('Ook met grote letters past alles', (tester) async {
       final store = await open(tester, scale: 2);
       await tester.tap(find.text('Nieuwe lijstjes beginnen'));
