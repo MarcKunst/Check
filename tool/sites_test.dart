@@ -22,7 +22,8 @@ void main() {
         expect(names.length, greaterThan(3));
       } on RecipeError catch (e) {
         stdout.writeln('::notice title=recept::$site: ${e.message}');
-        rethrow;
+        // Zulke sites leest de app via de pagina zelf, zie BrowserActivity.kt.
+        if (!e.refused) rethrow;
       }
     }, timeout: const Timeout(Duration(seconds: 60)));
   }

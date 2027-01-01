@@ -409,7 +409,7 @@ def _():
     share("http://10.0.2.2:8001/dicht.html")
     see("Lasagne van oma", timeout=40)
     tap("5 producten toevoegen")
-    partner_sees("Rundergehakt", qty="1000 g")
+    partner_sees("Rundergehakt", qty="1 kg")
 
 
 @step("Lijst uit Google Keep met vinkjes")

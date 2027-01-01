@@ -204,7 +204,7 @@ String _show(double v) {
     if ((v - whole - f).abs() < .01) return whole == 0 ? sign : '$whole$sign';
   }
   if ((v - v.round()).abs() < .005) return '${v.round()}';
-  return v.toStringAsFixed(1).replaceAll('.', ',');
+  return v.toStringAsFixed(2).replaceFirst(RegExp(r'0$'), '').replaceAll('.', ',');
 }
 
 /// Telt hoeveelheden op als dat kan: 200 g en 300 g wordt 500 g, en anders "1 blik + 200 g".
@@ -214,7 +214,13 @@ String addQty(String a, String b) {
   final x = _amount.firstMatch(a), y = _amount.firstMatch(b);
   if (x != null && y != null && x[2] == y[2]) {
     final v = _value(x[1]!), w = _value(y[1]!);
-    if (v != null && w != null) return '${_show(v + w)} ${x[2]}'.trim();
+    if (v != null && w != null) {
+      final sum = v + w;
+      final big = const {'g': 'kg', 'ml': 'l'}[x[2]];
+      return big != null && sum >= 1000
+          ? '${_show(sum / 1000)} $big'
+          : '${_show(sum)} ${x[2]}'.trim();
+    }
   }
   final both = '$a + $b';
   return both.length > 60 ? both.substring(0, 60) : both;

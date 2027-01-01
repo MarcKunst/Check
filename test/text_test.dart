@@ -79,6 +79,8 @@ void main() {
 
   test('Hoeveelheden optellen', () {
     expect(addQty('200 g', '300 g'), '500 g');
+    expect(addQty('500 g', '500 g'), '1 kg');
+    expect(addQty('850 g', '500 g'), '1,35 kg');
     expect(addQty('1', '2'), '3');
     expect(addQty('½ dl', '1 dl'), '1½ dl');
     expect(addQty('1 blik', '200 g'), '1 blik + 200 g');
