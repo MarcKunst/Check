@@ -1,0 +1,56 @@
+rules_version = '2';
+
+// Een huishouden heeft een lange, geheime code. Wie die kent, kan meedoen. Verder ziet niemand iets.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isMember(home) {
+      return signedIn()
+        && request.auth.uid in get(/databases/$(database)/documents/homes/$(home)).data.members;
+    }
+
+    match /homes/{home} {
+      allow get: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn()
+        && home.matches('^[A-HJ-NP-Z2-9]{12}$')
+        && request.resource.data.keys().hasOnly(['members'])
+        && request.resource.data.members == [request.auth.uid];
+      // Je kunt alleen jezelf toevoegen, en niemand eruit gooien.
+      allow update: if signedIn()
+        && request.resource.data.keys().hasOnly(['members'])
+        && request.resource.data.members.size() <= 20
+        && (request.auth.uid in resource.data.members
+          ? request.resource.data.members == resource.data.members
+          : request.resource.data.members == resource.data.members.concat([request.auth.uid]));
+
+      match /shops/{shop} {
+        allow read, delete: if isMember(home);
+        allow create, update: if isMember(home)
+          && request.resource.data.keys().hasOnly(['name', 'color', 'order'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() <= 100
+          && request.resource.data.color is int
+          && request.resource.data.order is int;
+      }
+
+      match /items/{item} {
+        allow read, delete: if isMember(home);
+        allow create, update: if isMember(home)
+          && request.resource.data.keys().hasOnly(['shop', 'name', 'emoji', 'qty', 'done', 'at', 'uses'])
+          && request.resource.data.shop is string
+          && request.resource.data.shop.size() <= 100
+          && request.resource.data.name is string
+          && request.resource.data.name.size() <= 200
+          && request.resource.data.emoji is string
+          && request.resource.data.emoji.size() <= 100
+          && request.resource.data.qty is string
+          && request.resource.data.qty.size() <= 200
+          && request.resource.data.done is bool
+          && request.resource.data.at is int
+          && request.resource.data.uses is int;
+      }
+    }
+  }
+}

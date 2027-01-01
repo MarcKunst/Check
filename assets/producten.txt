@@ -1,0 +1,133 @@
+# emoji <tab> producten die je als suggestie krijgt <tab> extra woorden die alleen de emoji bepalen
+🥛	Melk,Halfvolle melk,Volle melk,Karnemelk,Havermelk,Sojamelk,Amandelmelk	haverdrank,sojadrank,slagroom,kookroom,room,zuivel,koffiemelk,zure room,crème fraîche,creme fraiche
+🥣	Yoghurt,Griekse yoghurt,Kwark,Magere kwark,Skyr,Vla,Havermout,Muesli,Cruesli,Cornflakes,Brinta	pap,ontbijtgranen,granola,kom,pudding,custard,hangop
+🧀	Kaas,Geraspte kaas,Feta,Mozzarella,Parmezaanse kaas,Geitenkaas,Roomkaas,Hüttenkäse,Smeerkaas,Burrata,Halloumi	cottage cheese,mascarpone,ricotta,parmezaan,parmigiano,pecorino,cheddar,brie,camembert,gruyère,gouda,mozzarella,philadelphia,gorgonzola,boursin
+🧈	Boter,Roomboter,Margarine,Halvarine,Bakboter	becel,ghee
+🥚	Eieren	ei,eier,eidooier,eidooiers,eigeel,eiwit,scharreleieren
+🍞	Brood,Volkorenbrood,Wit brood,Boterhammen,Krentenbrood,Beschuit,Crackers,Roggebrood,Knäckebröd	boterham,toast,tosti,casino,toastjes,paneermeel,broodkruim,brioche
+🥖	Stokbrood,Afbakbroodjes,Ciabatta,Broodjes	baguette,bolletjes,pistolet,bollen,broodje
+🥐	Croissants	croissant,bladerdeeg,croissantdeeg,roomboterdeeg
+🥯	Bagels	bagel
+🫓	Naanbrood,Pitabroodjes,Wraps,Tortilla's,Platbrood	naan,pita,tortilla,wrap,turks brood,lavash
+🥞	Pannenkoeken,Poffertjes,Pannenkoekenmix	pannenkoek,beslag
+🧇	Wafels,Stroopwafels	wafel
+🌾	Bloem,Zelfrijzend bakmeel,Volkorenmeel	meel,bakmeel,tarwebloem,maizena,maïzena,griesmeel,gist,bakpoeder,zetmeel,tarwe,lijnzaad,couscous,bulgur,quinoa,zemelen
+🍬	Snoep,Drop,Kauwgom,Suiker,Basterdsuiker,Vanillesuiker	poedersuiker,rietsuiker,snoepjes,winegums,pepermunt,suikerklontjes
+🍭	Lolly's	lolly,spekjes
+🍫	Chocolade,Hagelslag,Chocoladepasta,Nutella,Cacao	choco,pure chocolade,chocola,chocoladevlokken,vlokken,reep,mars,snickers,twix,kitkat,bonbons,cacaopoeder,chocomel
+🍪	Koekjes,Ontbijtkoek,Speculaas,Liga,Rijstwafels	koek,koekje,speculoos,lange vingers,biscuit,eierkoeken,eierkoek
+🎂	Taart	gebak,cake,appeltaart,taartbodem
+🧁	Muffins	muffin,cupcake
+🍩	Donuts	donut
+🍦	IJs,Waterijsjes	ijsje,ijsjes,roomijs,vanille-ijs
+🍯	Honing,Stroop,Jam	siroop,ahornsiroop,appelstroop,schenkstroop,marmelade,esdoornsiroop,agavesiroop,ketjap manis
+🥜	Pindakaas,Pinda's,Borrelnootjes,Satésaus	pinda,pindasaus,noot,noten,cashewnoten,cashews,nootjes,satesaus,amandelen,walnoten,hazelnoten,pecannoten,pijnboompitten,pistache,pistachenoten,notenpasta
+🌰	Kastanjes	kastanje
+🥔	Aardappelen,Kruimige aardappelen,Vastkokende aardappelen,Krieltjes,Aardappelpuree	aardappel,piepers,krieltje,krieljes,puree,aardappelschijfjes,rösti
+🍟	Friet,Ovenfriet,Patat	frieten,frites,raspatat
+🥨	Chips,Zoutjes,Borrelhapjes	pretzels,nacho's,nachos,tortillachips,doritos,lays,popcorn zout,bugles,wokkels
+🍿	Popcorn	
+🍠	Zoete aardappel	bataat,zoete aardappelen,bataten
+🥕	Wortels,Winterpeen,Snackwortels	wortel,peen,worteltjes,bospeen,pastinaak,knolselderij,wortelen
+🧅	Uien,Rode uien,Sjalotten,Zilveruitjes	ui,uitje,uitjes,sjalot,rode ui,gebakken uitjes
+🧄	Knoflook	knoflookteen,teentje knoflook,knoflookpoeder
+🫚	Gember	gemberwortel,kurkuma
+🥬	Sla,IJsbergsla,Andijvie,Spinazie,Boerenkool,Prei,Witlof,Paksoi,Bosui,Chinese kool,Bleekselderij	kool,rucola,veldsla,snijbiet,spitskool,witte kool,lente-ui,lenteui,lente-uitjes,bosuitjes,selderij,romaine,slamix,venkel,spruitjes,spruiten,bosuien,lente-uien,little gem,radijs,radijsjes,rode kool,zuurkool,asperges,asperge
+🥦	Broccoli,Bloemkool	roosjes,roerbakgroente,roerbakgroenten,wokgroente,groente,groenten,diepvriesgroente
+🥒	Komkommer,Courgette,Augurken,Snackkomkommers	augurk,courgettes,komkommers
+🍅	Tomaten,Cherrytomaatjes,Trostomaten,Tomatenblokjes,Tomatenpuree,Passata,Ketchup	tomaat,tomaatjes,cherrytomaat,cherrytomaten,tomatensaus,pastasaus,gepelde tomaten,zongedroogde tomaten,gezeefde tomaten,tomatenketchup
+🫑	Paprika,Snackpaprika's	paprika's,puntpaprika,rode paprika,gele paprika,groene paprika
+🌶️	Rode peper,Sambal,Chilisaus	pepers,chilipeper,chili,chilivlokken,jalapeño,jalapeno,sriracha,sriracha saus,cayennepeper,harissa,tabasco,spaanse peper,groene peper,gochujang
+🌽	Maïs,Maïskolven	mais,maiskolf,maïskolf,babymais
+🥑	Avocado,Guacamole	avocado's
+🍆	Aubergine	aubergines
+🍄	Champignons,Paddenstoelen,Kastanjechampignons	champignon,paddestoelen,oesterzwam,oesterzwammen,shiitake,portobello,truffel,truffels
+🫛	Doperwten,Sperziebonen,Sugarsnaps,Peultjes,Snijbonen,Edamame	erwten,erwt,boontjes,haricots verts,tuinbonen,tuinerwten,peultje
+🫘	Kidneybonen,Bruine bonen,Witte bonen in tomatensaus,Kikkererwten,Linzen,Zwarte bonen	bonen,boon,linze,spliterwten,kapucijners,witte bonen
+🥗	Salade,Hummus,Huzarensalade,Maaltijdsalade	rauwkost,eiersalade,sellerysalade,koolsla,tzatziki,saladedressing
+🌿	Basilicum,Peterselie,Koriander,Munt,Bieslook,Tijm,Rozemarijn,Dille,Laurier,Oregano	kruiden,verse kruiden,laurierblad,laurierblaadjes,salie,italiaanse kruiden,citroengras,dragon,marjolein,pesto,peterselieblaadjes
+🧂	Zout,Peper,Paprikapoeder,Kerrie,Kaneel,Komijn,Bouillonblokjes,Nootmuskaat,Kruidenmix	zeezout,zwarte peper,specerijen,poeder,garam masala,bouillonblokje,bouillonblok,ras el hanout,gehaktkruiden,kipkruiden,peperkorrels,kerriepoeder,kruidnagel,kardemom,vanille,vanillestokje,vanille-extract,taco kruiden
+🍎	Appels,Appelmoes	appel,appeltjes,elstar,jonagold
+🍏	Groene appels	granny smith,groene appel
+🍐	Peren	peer,handpeer
+🍌	Bananen	banaan
+🍊	Mandarijnen,Sinaasappels	sinaasappel,mandarijn,perssinaasappels,grapefruit
+🍋	Citroenen	citroen,citroensap
+🍋‍🟩	Limoenen	limoen,limoensap,limoenblad
+🍇	Druiven,Rozijnen	druif,rozijn,krenten
+🍓	Aardbeien	aardbei,frambozen,framboos,bramen,rood fruit,cranberry's,cranberries
+🫐	Blauwe bessen	bessen,bosbessen,blauwe bes,bosvruchten
+🍒	Kersen	kers,pruimen,pruim
+🍑	Perziken,Nectarines,Abrikozen	perzik,nectarine,abrikoos
+🥭	Mango	mango's
+🍍	Ananas	ananasstukjes
+🥝	Kiwi's	kiwi
+🍉	Watermeloen	
+🍈	Meloen,Galiameloen	cantaloupe
+🥥	Kokosmelk,Kokosrasp	kokos,kokosnoot,kokosolie,kokoswater
+🫒	Olijven,Olijfolie,Zonnebloemolie	olijf,olie,arachideolie,sesamolie,bakolie,tapenade,kappertjes
+🍗	Kipfilet,Kippendijen,Kip,Drumsticks,Kipgehakt,Kipblokjes	kippendij,kipdij,kippendijfilet,kipdijfilet,kippenpoten,kippenvleugels,kipreepjes,kipnuggets,nuggets,kalkoen,kalkoenfilet,eend
+🥩	Biefstuk,Gehakt,Rundergehakt,Half-om-half gehakt,Runderlappen,Speklappen,Karbonade	vlees,varkenshaas,ossenhaas,entrecote,sucade,sucadelappen,rund,rundvlees,varkensvlees,hamlappen,spareribs,shoarma,shoarmavlees,lamsvlees,stoofvlees,sukade,riblappen,varkensfilet,sudderlappen,beef
+🥓	Spekreepjes,Ham,Ontbijtspek,Vleeswaren,Rookvlees,Filet americain	spek,spekjes gerookt,spekblokjes,katenspek,pancetta,bacon,salami,kipfilet beleg,achterham,prosciutto,parmaham,serranoham,chorizo,cervelaat,beleg,leverworst,paté,boterhamworst,rosbief,hamblokjes
+🌭	Rookworst,Knakworsten,Braadworst,Worstjes	worst,worstje,hotdog,knaks,knakworst,frikandellen,frikandel,kroketten,kroket,bitterballen,saucijzen,kipworst
+🍔	Hamburgers,Vegaburgers	hamburger,burger,burgers
+🥪	Tosti's	sandwich,sandwiches
+🌮	Tacoschelpen	taco,taco's
+🌯	Burrito's	burrito,dürüm
+🧆	Falafel	gehaktballen,gehaktballetjes,balletjes,vegaballetjes
+🍖	Kluif	schenkel,ribstuk,lamsbout
+🐟	Zalm,Tonijn,Kabeljauw,Witvis,Gerookte zalm,Haring,Vissticks	vis,makreel,zalmfilet,forel,ansjovis,sardines,tilapia,pangasius,koolvis,schelvis,tonijnblik,visfilet,lekkerbekjes,kibbeling,vissaus
+🍤	Garnalen	garnaal,scampi,gamba's,gambas,loempia's,loempia,kroepoek
+🦪	Mosselen	mossel,oesters
+🦑	Inktvis	calamaris,octopus
+🍝	Spaghetti,Pasta,Macaroni,Penne,Lasagnebladen,Tagliatelle	fusilli,farfalle,lasagne,orzo,ravioli,tortellini,gnocchi,rigatoni,linguine,cannelloni,pastaschelpen,pappardelle
+🍜	Noedels,Mie,Mihoen	noodles,eiermie,ramen,udon,rijstnoedels,bami,wokmie,miepakket
+🍚	Rijst,Zilvervliesrijst,Basmatirijst	risottorijst,pandanrijst,risotto,arborio,nasi,sushirijst,nasipakket
+🍣	Sushi	nori,norivellen
+🍛	Currypasta,Kant-en-klaarmaaltijd	curry,kerriesaus,maaltijd,roti
+🍕	Pizza,Pizzadeeg	pizza's,pizzasaus,pizzabodem
+🥧	Hartige taartdeeg	quiche,hartige taart,deeg,filodeeg
+🍲	Soep,Bouillon	tomatensoep,groentesoep,kippenbouillon,groentebouillon,runderbouillon,stamppot,erwtensoep,cup-a-soup,stoofpot
+🥫	Mayonaise,Mosterd,Ketjap,Sojasaus,Fritessaus,Azijn	mayo,saus,blik,jus,worcestersaus,oestersaus,balsamico,balsamicoazijn,wijnazijn,natuurazijn,rijstazijn,hoisinsaus,tahin,knoflooksaus,dressing,currysaus,curry saus,sladressing,tahini,juspoeder,aioli
+🫙	Groente in pot	pot,ingemaakt
+🧊	IJsblokjes	ijsklontjes
+🧊	Tofu,Tempeh	tahoe
+🌱	Vegetarisch gehakt,Vegetarische kipstukjes	vegan,taugé,tauge,sojascheuten,vegetarische,vegetarisch,tuinkers,zaadjes,zaden,sesamzaad,chiazaad,pompoenpitten,zonnebloempitten,pitten
+🎃	Pompoen	flespompoen,butternut
+☕	Koffie,Koffiebonen,Koffiepads,Koffiecups,Filterkoffie	espresso,cappuccino,nespresso,senseo,koffiefilters,oploskoffie
+🍵	Thee,Groene thee	theezakjes,rooibos,kamille
+🧃	Sinaasappelsap,Appelsap,Pakjes drinken,Wicky	sap,sapjes,drinkpakjes,vruchtensap,multivitaminesap,dubbelfrisss,fristi
+🥤	Cola,Frisdrank,Cola zero,Sinas,Ice tea,Limonade,Limonadesiroop,Energydrink	fris,fanta,sprite,7up,red bull,ranja,tonic,cassis,pepsi,ijsthee,rivella,smoothie,bitter lemon,ginger ale
+💧	Water,Bruiswater,Mineraalwater	spa,spa rood,spa blauw
+🍺	Bier,Radler,0.0 bier	pils,biertjes,heineken,hertog jan,speciaalbier
+🍷	Rode wijn,Wijn,Rosé	wijntje,port,rose
+🥂	Witte wijn,Prosecco	champagne,cava
+🥃	Whisky,Rum	wodka,gin,likeur,jenever,sterke drank
+👶	Luiers,Billendoekjes,Babyvoeding	luier,pampers,babydoekjes,luierbroekjes,zwemluiers,fruithapje,groentehapje,baby
+🍼	Flesvoeding,Opvolgmelk	nutrilon,babymelk,fles,speen
+🧻	Wc-papier,Keukenpapier,Tissues	toiletpapier,wc papier,zakdoekjes,servetten,keukenrol,papier,closetpapier
+🧼	Handzeep,Zeep,Afwasmiddel,Vaatwastabletten	sopje,vaatwasblokjes,vaatwasmiddel,vaatwaszout,glansspoelmiddel,dreft,handgel
+🧴	Shampoo,Douchegel,Zonnebrand,Bodylotion,Deodorant,Conditioner	crème,creme,lotion,deo,haargel,gezichtscrème,wattenschijfjes,wattenstaafjes,watten,lippenbalsem,micellair water,aftersun
+🪥	Tandpasta,Tandenborstel,Mondwater	tandenstokers,flosdraad,floss,opzetborstels,ragers
+🪒	Scheermesjes,Scheerschuim	scheermes,scheergel
+🩹	Pleisters	pleister,verband
+🩸	Maandverband,Tampons	inlegkruisjes
+💊	Paracetamol,Vitamines,Vitamine D	ibuprofen,neusspray,hoestdrank,medicijn,magnesium,creatine,omega 3
+🧺	Wasmiddel,Wasverzachter	waspoeder,wascapsules,wasparfum,vlekkenmiddel
+🧽	Sponsjes,Schoonmaakmiddel,Allesreiniger,Vaatdoekjes	schuursponsjes,spons,bleek,chloor,ontkalker,ontstopper,glassex,glasreiniger,doekjes,theedoek,theedoeken,schoonmaakdoekjes,azijn schoonmaak,vaatdoek,schoonmaakazijn
+🚽	Wc-reiniger,Wc-blokjes	wc eend,wc-eend,toiletblok,toiletreiniger
+🗑️	Vuilniszakken	pedaalemmerzakken,afvalzakken,vuilniszak
+🛍️	Boterhamzakjes,Diepvrieszakjes	zakjes,tasje,tas,zakken,plasticzakken
+📦	Aluminiumfolie,Bakpapier,Vershoudfolie	folie,huishoudfolie,bakjes,diepvriesbakjes
+🔋	Batterijen	batterij
+💡	Lampen	lamp,ledlamp,peertje
+🕯️	Kaarsen,Waxinelichtjes	kaars,theelichtjes
+🔥	Aanmaakblokjes	lucifers,aansteker,houtskool,briketten
+💐	Bloemen	boeket,tulpen,rozen
+🪴	Plant	planten,potgrond
+🐱	Kattenvoer,Kattenbakvulling	kat,kattenbrokjes,kattenbrokken,kattenbakkorrels,kattengrit,kattensnoepjes
+🐶	Hondenvoer	hond,hondenbrokken,hondensnoepjes,poepzakjes
+🎁	Cadeau,Cadeaupapier	cadeautje,inpakpapier
+🎉	Slingers	feest,feestje
+🎈	Ballonnen	ballon
+💌	Verjaardagskaart	kaart,postzegels,kaartje

@@ -1,0 +1,165 @@
+name: App
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  # Elke run een hoger nummer, zodat de app ziet wat nieuwer is.
+  NUMBER: ${{ github.run_number }}
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.4
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Controleren
+        run: |
+          set -o pipefail
+          flutter analyze --no-fatal-infos 2>&1 | tee analyze.log || { tool/annotate.sh analyze.log; exit 1; }
+      - name: Unittests
+        run: |
+          set -o pipefail
+          flutter test 2>&1 | tee test.log || { tool/annotate.sh test.log; exit 1; }
+      - name: Echte receptensites
+        # Alleen ter informatie: een site kan plat liggen of GitHub weren.
+        continue-on-error: true
+        timeout-minutes: 5
+        run: flutter test tool/sites_test.dart
+      - name: Sleutel klaarzetten
+        env:
+          KEYSTORE: ${{ secrets.CHECK_KEYSTORE }}
+          PASSWORD: ${{ secrets.CHECK_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ] && [ "$GITHUB_EVENT_NAME" = push ]; then
+            echo "::error::CHECK_KEYSTORE en CHECK_PASSWORD ontbreken, dus er kan geen update uitkomen. Zie de README."
+            exit 1
+          fi
+          if [ -z "$KEYSTORE" ]; then
+            echo "::notice::Geen sleutel ingesteld, de APK krijgt een tijdelijke ondertekening."
+            exit 0
+          fi
+          echo "$KEYSTORE" | base64 -d > android/check.jks
+          printf 'storeFile=check.jks\nstorePassword=%s\nkeyAlias=check\nkeyPassword=%s\n' "$PASSWORD" "$PASSWORD" > android/key.properties
+      - name: APK
+        run: |
+          set -o pipefail
+          mkdir -p uit/release uit/e2e uit/updates
+          build() {
+            flutter build apk --release --split-per-abi --target-platform "$1" --build-name "1.$2" --build-number "$2" ${3:+--dart-define=EMULATOR=$3} 2>&1 | tee build.log || { tool/annotate.sh build.log; exit 1; }
+          }
+          build android-arm64 "$NUMBER"
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk uit/release/check.apk
+          python3 tool/version.py uit/release/check.apk > uit/release/version.json
+          # Twee versies voor de emulator, om het bijwerken te testen.
+          export ORG_GRADLE_PROJECT_checkUpdates=http://10.0.2.2:8000
+          build android-x64 "$NUMBER" 10.0.2.2
+          cp build/app/outputs/flutter-apk/app-x86_64-release.apk uit/e2e/app.apk
+          build android-x64 "$((NUMBER + 1))" 10.0.2.2
+          cp build/app/outputs/flutter-apk/app-x86_64-release.apk uit/updates/check.apk
+          python3 tool/version.py uit/updates/check.apk > uit/updates/version.json
+          cat uit/release/version.json uit/updates/version.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: check-apk
+          path: uit
+
+  # Wie mag er bij welke lijst? Dit test de regels die in Firebase staan.
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+        working-directory: rules
+      - name: Toegangsregels
+        run: |
+          set -o pipefail
+          rules/node_modules/.bin/firebase emulators:exec --project demo-check --only firestore \
+            "node --test rules/rules.test.mjs" 2>&1 | tee rules.log || { tool/annotate.sh rules.log; exit 1; }
+
+  e2e:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+        working-directory: rules
+      - uses: actions/download-artifact@v7
+        with:
+          name: check-apk
+          path: uit
+      - name: KVM aanzetten
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Doorklikken op een emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          script: rules/node_modules/.bin/firebase emulators:exec --project demo-check --only auth,firestore "python3 tool/e2e.py uit/e2e/app.apk shots uit/updates"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: e2e
+          path: shots
+
+  # Alles wat op main komt en de test haalt, is een update voor de app op je telefoon.
+  release:
+    if: github.event_name == 'push'
+    needs: [build, rules, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: check-apk
+          path: uit
+      - name: Uitbrengen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.$NUMBER" uit/release/check.apk uit/release/version.json \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Check 1.$NUMBER" --generate-notes --latest

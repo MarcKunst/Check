@@ -1,0 +1,40 @@
+name: check
+description: Samen boodschappen doen, met een lijstje per winkel.
+publish_to: none
+# GitHub Actions telt het versienummer zelf op, zie .github/workflows/app.yml.
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  firebase_core: ^5.3.0
+  firebase_auth: ^7.2.0
+  cloud_firestore: ^7.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/emoji.txt
+    - assets/producten.txt
+  fonts:
+    - family: Bricolage
+      fonts:
+        - asset: assets/fonts/Bricolage-700.ttf
+          weight: 700
+        - asset: assets/fonts/Bricolage-800.ttf
+          weight: 800
+    - family: Instrument
+      fonts:
+        - asset: assets/fonts/Instrument-400.ttf
+          weight: 400
+        - asset: assets/fonts/Instrument-600.ttf
+          weight: 600
