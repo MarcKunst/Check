@@ -1,0 +1,11 @@
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+.idea/
+*.iml
+.DS_Store
+android/key.properties
+rules/node_modules/
+firestore-debug.log
+firebase-debug.log
+rules/package-lock.json
