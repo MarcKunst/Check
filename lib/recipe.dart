@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'config.dart';
-import 'text.dart';
 
 class Recipe {
   Recipe(this.title, this.lines);

@@ -71,7 +71,7 @@ class _ImportPageState extends State<ImportPage> {
       if (!mounted) return;
       _show([
         for (final l in recipe.lines)
-          if (parseEntry(l, recipe: true) case final e?) e
+          ?parseEntry(l, recipe: true)
       ], recipe.title);
     } on RecipeError catch (e) {
       if (!mounted) return;

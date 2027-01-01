@@ -1,5 +1,3 @@
-import 'package:flutter/services.dart';
-
 import 'emoji.dart';
 import 'model.dart';
 import 'remote.dart';

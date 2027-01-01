@@ -138,7 +138,7 @@ Entry? parseEntry(String line, {bool recipe = false}) {
 
 List<Entry> parseLines(String text, {bool recipe = false}) => [
       for (final line in text.split(RegExp(r'[\r\n]+')))
-        if (parseEntry(line, recipe: recipe) case final e?) e
+        ?parseEntry(line, recipe: recipe)
     ];
 
 bool isEmoji(String s) {

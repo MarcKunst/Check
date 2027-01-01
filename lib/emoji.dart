@@ -57,7 +57,7 @@ Future<Map<String, List<_Emoji>>> _load(Store store) async {
   return {
     'Boodschappen': [
       for (final c in store.products.emoji)
-        if (byChar[c] case final e?) e
+        ?byChar[c]
     ],
     ...groups,
   };
