@@ -1,0 +1,24 @@
+22 van 22 stappen goed
+
+OK   Eerste start 
+OK   Verkeerde code wordt netjes gemeld 
+OK   Nieuwe lijstjes: Lidl en Dekamarkt 
+OK   Code om samen te delen 
+OK   Typen geeft suggesties, met emoji 
+OK   De andere telefoon ziet het ook 
+OK   Wat de andere telefoon toevoegt, staat er binnen een paar tellen 
+OK   Afvinken blijft onderaan staan, ook op de andere telefoon 
+OK   Opnieuw typen haalt het oude product terug 
+OK   Dubbel toevoegen kan niet 
+OK   Lijstje per winkel 
+OK   Emoji, naam en winkel wijzigen 
+OK   Recept via een gedeelde link 
+OK   Recept van een site die apps weigert 
+OK   Lijst uit Google Keep met vinkjes 
+OK   Pagina zonder recept: uitleg en zelf plakken 
+OK   Zonder internet werkt het door, daarna komt alles gelijk 
+OK   Winkel toevoegen 
+OK   Donkere modus en grote letters 
+OK   Nieuwe telefoon: zelfde lijst met de code 
+OK   Bijwerken met de knop in de app 
+OK   Geen crashes 
