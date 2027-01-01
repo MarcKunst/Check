@@ -13,8 +13,8 @@ const firebaseOptions = emulator != ''
         projectId: 'demo-check',
       )
     : FirebaseOptions(
-        apiKey: 'NOG_INVULLEN',
-        appId: 'NOG_INVULLEN',
-        messagingSenderId: 'NOG_INVULLEN',
-        projectId: 'NOG_INVULLEN',
+        apiKey: 'AIzaSyC_3iggd7jVwvs1dHk4WovAc4js6oSJf8o',
+        appId: '1:55046299867:android:5201e9d5745450a36eecfe',
+        messagingSenderId: '55046299867',
+        projectId: 'check-82aa3',
       );
