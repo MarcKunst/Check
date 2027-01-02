@@ -217,6 +217,24 @@ void main() {
       await tester.pump(const Duration(seconds: 6));
     });
 
+    testWidgets('Potlood opent de details, de emoji vinkt af', (tester) async {
+      final store = await open(tester);
+      await tester.tap(find.text('Nieuwe lijstjes beginnen'));
+      await tester.pumpAndSettle();
+      store.add('lidl', Entry('Melk'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.edit_outlined));
+      await tester.pumpAndSettle();
+      expect(find.text('Opslaan'), findsOneWidget);
+      await tester.tap(find.text('Opslaan'));
+      await tester.pumpAndSettle();
+      expect(store.open('lidl').length, 1);
+      await tester.tap(find.text('🥛'));
+      await tester.pumpAndSettle();
+      expect(store.open('lidl'), isEmpty);
+      await tester.pump(const Duration(seconds: 6));
+    });
+
     testWidgets('Ingedrukt houden en slepen', (tester) async {
       final store = await open(tester);
       await tester.tap(find.text('Nieuwe lijstjes beginnen'));
