@@ -133,6 +133,20 @@ def swipe(x1, y1, x2, y2, ms=300):
     time.sleep(1)
 
 
+def drag(x, y1, y2):
+    """Ingedrukt houden en dan slepen."""
+    sh(f"input motionevent DOWN {x} {y1}")
+    time.sleep(1)
+    for y in range(y1, y2, 30 if y2 > y1 else -30):
+        sh(f"input motionevent MOVE {x} {y}")
+    sh(f"input motionevent MOVE {x} {y2}")
+
+
+def drop(x, y):
+    sh(f"input motionevent UP {x} {y}")
+    time.sleep(1.5)
+
+
 def shot(name):
     time.sleep(.6)
     (OUT / f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p", binary=True))
@@ -331,6 +345,20 @@ def _():
     item = partner_sees("Melk", done=False)
     assert item["uses"] == 2, item
     assert len([i for i in partner("list") if i["name"] == "Melk"]) == 1
+
+
+@step("Volgorde slepen, ook op de andere telefoon")
+def _():
+    low, high = see("Afvinken: Kipfilet"), see("Afvinken: Melk")
+    x, start = low.center
+    end = high.box[1] - 20
+    drag(x, start, end)
+    shot("09b-slepen")
+    drop(x, end)
+    assert see("Afvinken: Kipfilet").box[1] < see("Afvinken: Melk").box[1], "niet verplaatst"
+    partner_sees("Kipfilet", done=False)
+    rows = sorted((i for i in partner("list") if not i["done"]), key=lambda i: -i["at"])
+    assert rows[0]["name"] == "Kipfilet", rows
 
 
 @step("Dubbel toevoegen kan niet")

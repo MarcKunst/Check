@@ -253,8 +253,9 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
       ..sort((a, b) => at(b).compareTo(at(a)));
     final open = [for (final i in all) if (i.done == settling(i)) i];
     final bought = [for (final i in all) if (i.done != settling(i)) i];
-    Widget row(Item i) => _Row(
+    Widget row(Item i, {bool drag = false}) => _Row(
           key: ValueKey(i.id),
+          drag: drag,
           item: i,
           emoji: store.draw(i.emoji),
           color: shopColor(shop.color),
@@ -293,7 +294,22 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
         ),
       SliverPadding(
         padding: const EdgeInsets.only(top: 6),
-        sliver: SliverList.builder(itemCount: open.length, itemBuilder: (_, i) => row(open[i])),
+        sliver: SliverReorderableList(
+          itemCount: open.length,
+          onReorderStart: (_) => HapticFeedback.mediumImpact(),
+          onReorderItem: (from, to) => store.move(open, from, to),
+          proxyDecorator: (child, _, _) => Material(
+            color: Theme.of(context).colorScheme.surfaceContainer,
+            elevation: 6,
+            borderRadius: BorderRadius.circular(14),
+            child: child,
+          ),
+          itemBuilder: (_, i) => ReorderableDelayedDragStartListener(
+            key: ValueKey(open[i].id),
+            index: i,
+            child: Material(type: MaterialType.transparency, child: row(open[i], drag: true)),
+          ),
+        ),
       ),
       if (bought.isNotEmpty)
         SliverToBoxAdapter(
@@ -468,8 +484,12 @@ class _Row extends StatelessWidget {
     required this.color,
     required this.onTap,
     required this.onEdit,
+    this.drag = false,
   });
   final Item item;
+
+  /// Ingedrukt houden is dan slepen. Wijzigen gaat via de emoji.
+  final bool drag;
   final String emoji;
   final Color color;
   final VoidCallback onTap, onEdit;
@@ -482,7 +502,7 @@ class _Row extends StatelessWidget {
     final ink = done ? scheme.onSurfaceVariant : scheme.onSurface;
     return InkWell(
       onTap: onTap,
-      onLongPress: onEdit,
+      onLongPress: drag ? null : onEdit,
       excludeFromSemantics: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
@@ -516,7 +536,7 @@ class _Row extends StatelessWidget {
                   '${item.qty.isEmpty ? '' : ', ${item.qty}'}',
               excludeSemantics: true,
               onTap: onTap,
-              onLongPress: onEdit,
+              onLongPress: drag ? null : onEdit,
               child: Row(children: [
                 const SizedBox(width: 6, height: 52),
                 Expanded(

@@ -3,6 +3,7 @@
 Een boodschappenlijstje voor Android dat je samen bijhoudt.
 
 - Een lijstje per winkel, op alle telefoons gelijk
+- Zelf de volgorde kiezen door een product ingedrukt te houden en te slepen
 - Afgevinkte producten blijven staan en komen bij het typen als suggestie terug
 - Elk product krijgt vanzelf een emoji, en je kunt zelf een andere kiezen
 - Plak of deel de link van een recept en kies welke ingrediënten je nodig hebt
