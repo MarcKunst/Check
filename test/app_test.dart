@@ -217,7 +217,7 @@ void main() {
       await tester.pump(const Duration(seconds: 6));
     });
 
-    testWidgets('Potlood opent de details, de emoji vinkt af', (tester) async {
+    testWidgets('Potlood opent de details, alleen het vinkje vinkt af', (tester) async {
       final store = await open(tester);
       await tester.tap(find.text('Nieuwe lijstjes beginnen'));
       await tester.pumpAndSettle();
@@ -230,6 +230,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(store.open('lidl').length, 1);
       await tester.tap(find.text('🥛'));
+      await tester.tap(find.text('Melk'));
+      await tester.pumpAndSettle();
+      expect(store.open('lidl').length, 1);
+      await tester.tap(find.bySemanticsLabel('Afvinken: Melk'));
       await tester.pumpAndSettle();
       expect(store.open('lidl'), isEmpty);
       await tester.pump(const Duration(seconds: 6));
