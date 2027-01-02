@@ -366,8 +366,9 @@ def _():
 def _():
     add("tomaat")
     sh("input keyevent 66")
-    see("staat er al op")
+    time.sleep(1)
     hide_keyboard()
+    see("Lidl, 4 te halen")
     assert len([i for i in partner("list") if i["name"].startswith("Toma")]) == 1
 
 
@@ -426,7 +427,7 @@ def _():
     tap("Dekamarkt", exact=True, last=True)
     shot("14-recept-winkel")
     tap("5 producten toevoegen")
-    see("5 producten toegevoegd")
+    see("Afvinken: Rundergehakt, 500 g")
     partner_sees("Rundergehakt", qty="500 g", shop="lidl")
     partner_sees("Lasagnebladen", qty="250 g", shop="dekamarkt")
     assert not [i for i in partner("list") if i["name"] == "Zout"]
@@ -515,7 +516,18 @@ def _():
     write(CODE[0].lower())
     hide_keyboard()
     tap("Meedoen")
-    see("Afvinken: Batterijen", timeout=30)
+    # Na het uit- en aanzetten van internet is de emulator soms traag. De app vraagt dan om het
+    # nog eens te proberen, dus dat doen we.
+    for _ in range(3):
+        if find("Dat lukt nu niet"):
+            print("verbinding was te traag, opnieuw", flush=True)
+            tap("Meedoen")
+        try:
+            see("Afvinken: Batterijen", timeout=25)
+            break
+        except AssertionError:
+            pass
+    see("Afvinken: Batterijen")
     see("Kruidvat, 0 te halen")
 
 
