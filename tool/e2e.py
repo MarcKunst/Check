@@ -182,6 +182,7 @@ def step(name):
             results.append((name, False, f"{type(e).__name__}: {e}"))
             try:
                 shot(f"FOUT-{n:02}")
+                print("op het scherm:", [x.label for x in nodes() if x.label][:25], flush=True)
                 (OUT / f"FOUT-{n:02}.txt").write_text(
                     "\n".join(f"{x.box} {x.cls} {x.label!r}" for x in nodes()))
                 # Schone lei voor de volgende stap.
