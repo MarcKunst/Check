@@ -285,7 +285,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
               Text(
                 bought.isEmpty
                     ? 'Typ hieronder een product, of plak de link van een recept.'
-                    : 'Typ hieronder een product, of tik iets aan dat je eerder haalde.',
+                    : 'Typ hieronder een product, of haal het vinkje weg bij iets dat je eerder haalde.',
                 style: text.bodyMedium,
               ),
             ]),
@@ -495,19 +495,13 @@ class _Row extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final done = item.done;
     final ink = done ? scheme.onSurfaceVariant : scheme.onSurface;
-    return InkWell(
-      onTap: onTap,
-      excludeFromSemantics: true,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-        child: Row(children: [
+    // Alleen het vinkje vinkt af, zodat je tijdens het scrollen of slepen niets per ongeluk aantikt.
+    return Padding(
+      padding: const EdgeInsets.only(left: 12, right: 10, top: 2, bottom: 2),
+      child: Row(children: [
           Expanded(
-            child: Semantics(
-              button: true,
-              label: '${done ? 'Weer nodig' : 'Afvinken'}: ${item.name}'
-                  '${item.qty.isEmpty ? '' : ', ${item.qty}'}',
-              excludeSemantics: true,
-              onTap: onTap,
+            // Het vinkje leest de naam al voor.
+            child: ExcludeSemantics(
               child: Row(children: [
                 SizedBox(
                   width: 52,
@@ -559,26 +553,37 @@ class _Row extends StatelessWidget {
               ),
             ),
           ),
-          // Hoort bij de regel: erop tikken vinkt af.
-          ExcludeSemantics(
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 160),
-              margin: const EdgeInsets.only(left: 2, right: 8),
-              width: 28,
-              height: 28,
-              decoration: BoxDecoration(
-                color: done ? color.withValues(alpha: .55) : Colors.transparent,
-                borderRadius: BorderRadius.circular(9),
-                border: Border.all(
-                    width: 2, color: done ? Colors.transparent : scheme.onSurfaceVariant),
+          Semantics(
+            button: true,
+            label: '${done ? 'Weer nodig' : 'Afvinken'}: ${item.name}'
+                '${item.qty.isEmpty ? '' : ', ${item.qty}'}',
+            excludeSemantics: true,
+            onTap: onTap,
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onTap,
+              child: SizedBox.square(
+                dimension: 48,
+                child: Center(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 160),
+                    width: 28,
+                    height: 28,
+                    decoration: BoxDecoration(
+                      color: done ? color.withValues(alpha: .55) : Colors.transparent,
+                      borderRadius: BorderRadius.circular(9),
+                      border: Border.all(
+                          width: 2, color: done ? Colors.transparent : scheme.onSurfaceVariant),
+                    ),
+                    child: done
+                        ? const Icon(Icons.check_rounded, size: 20, color: Colors.white)
+                        : null,
+                  ),
+                ),
               ),
-              child: done
-                  ? const Icon(Icons.check_rounded, size: 20, color: Colors.white)
-                  : null,
             ),
           ),
-        ]),
-      ),
+      ]),
     );
   }
 }
