@@ -134,6 +134,29 @@ void main() {
       expect(marc.open('dekamarkt').single.emoji, '🐄');
     });
 
+    test('Slepen geldt op allebei de telefoons', () async {
+      List<String> names(Store s) => [for (final i in s.open('lidl')) i.name];
+      // Uit een recept liggen de tijden vlak naast elkaar.
+      marc.addAll([for (final n in ['A', 'B', 'C', 'D']) ('lidl', Entry(n))]);
+      await settle();
+      marc.move(marc.open('lidl'), 3, 1);
+      expect(names(marc), ['A', 'D', 'B', 'C']);
+      await settle();
+      expect(names(sharon), ['A', 'D', 'B', 'C']);
+      sharon.move(sharon.open('lidl'), 0, 3);
+      await settle();
+      expect(names(marc), ['D', 'B', 'C', 'A']);
+      marc.move(marc.open('lidl'), 2, 0);
+      await settle();
+      expect(names(sharon), ['C', 'D', 'B', 'A']);
+      sharon.move(sharon.open('lidl'), 0, 1);
+      await settle();
+      expect(names(marc), ['D', 'C', 'B', 'A']);
+      marc.add('lidl', Entry('Nieuw'));
+      await settle();
+      expect(names(marc).first, 'Nieuw');
+    });
+
     test('Winkel verwijderen neemt de lijst mee', () async {
       marc.add('lidl', Entry('Melk'));
       await settle();
@@ -191,6 +214,42 @@ void main() {
       await tester.pumpAndSettle();
       expect(store.open('dekamarkt').single.name, 'Brood');
       expect(find.bySemanticsLabel('Afvinken: Brood'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 6));
+    });
+
+    testWidgets('Potlood opent de details, de emoji vinkt af', (tester) async {
+      final store = await open(tester);
+      await tester.tap(find.text('Nieuwe lijstjes beginnen'));
+      await tester.pumpAndSettle();
+      store.add('lidl', Entry('Melk'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.edit_outlined));
+      await tester.pumpAndSettle();
+      expect(find.text('Opslaan'), findsOneWidget);
+      await tester.tap(find.text('Opslaan'));
+      await tester.pumpAndSettle();
+      expect(store.open('lidl').length, 1);
+      await tester.tap(find.text('🥛'));
+      await tester.pumpAndSettle();
+      expect(store.open('lidl'), isEmpty);
+      await tester.pump(const Duration(seconds: 6));
+    });
+
+    testWidgets('Ingedrukt houden en slepen', (tester) async {
+      final store = await open(tester);
+      await tester.tap(find.text('Nieuwe lijstjes beginnen'));
+      await tester.pumpAndSettle();
+      store.addAll([for (final n in ['Melk', 'Brood', 'Kaas']) ('lidl', Entry(n))]);
+      await tester.pumpAndSettle();
+      final g = await tester.startGesture(tester.getCenter(find.text('Kaas')));
+      await tester.pump(const Duration(milliseconds: 700));
+      for (var i = 0; i < 14; i++) {
+        await g.moveBy(const Offset(0, -10));
+        await tester.pump(const Duration(milliseconds: 30));
+      }
+      await g.up();
+      await tester.pumpAndSettle();
+      expect([for (final i in store.open('lidl')) i.name], ['Kaas', 'Melk', 'Brood']);
       await tester.pump(const Duration(seconds: 6));
     });
 

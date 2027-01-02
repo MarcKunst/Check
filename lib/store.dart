@@ -139,7 +139,7 @@ class Store extends ChangeNotifier {
 
   Iterable<Item> _inShop(String shop) => _items.values.where((i) => i.shop == shop);
 
-  /// Nieuwste bovenaan.
+  /// Nieuwste bovenaan, tenzij jullie hebben gesleept.
   List<Item> open(String shop) =>
       _inShop(shop).where((i) => !i.done).toList()..sort((a, b) => b.at.compareTo(a.at));
 
@@ -253,6 +253,37 @@ class Store extends ChangeNotifier {
         uses: old.uses,
       )),
     ]);
+  }
+
+  /// Versleept een product binnen de lijst zoals die in beeld staat.
+  void move(List<Item> shown, int from, int to) {
+    final moved = shown[from];
+    final order = [...shown]
+      ..removeAt(from)
+      ..insert(to, moved);
+    // Net afgevinkt en nog even in beeld: die tellen niet mee.
+    final open = [for (final i in order) if (_items[i.id] case final now? when !now.done) now];
+    final i = open.indexWhere((o) => o.id == moved.id);
+    if (i < 0 || from == to) return;
+    final above = i > 0 ? open[i - 1].at : null;
+    final below = i < open.length - 1 ? open[i + 1].at : null;
+    final changed = <Item>[];
+    if (above == null) {
+      final now = _now();
+      changed.add(open[i].movedTo(below != null && below >= now ? below + 1 : now));
+    } else if (below == null) {
+      changed.add(open[i].movedTo(above - 1000));
+    } else if (above - below > 1) {
+      changed.add(open[i].movedTo(below + (above - below) ~/ 2));
+    } else {
+      // Geen ruimte ertussen, zoals bij een recept: alles opnieuw verdelen.
+      final top = _now();
+      changed.addAll([for (final (n, o) in open.indexed) o.movedTo(top - n * 1000)]);
+    }
+    // Meteen tonen, anders springt het product heel even terug.
+    _items = {..._items, for (final c in changed) c.id: c};
+    notifyListeners();
+    _write([for (final c in changed) _put(c)]);
   }
 
   void remove(Item item) => _write([Change('items', item.id)]);

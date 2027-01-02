@@ -29,7 +29,8 @@ class Item {
   final String id, shop, name, emoji, qty;
   final bool done;
 
-  /// Wanneer het op de lijst kwam, of wanneer het is afgevinkt.
+  /// Wanneer het op de lijst kwam, of wanneer het is afgevinkt. Hoger staat verder naar boven.
+  /// Wie een product versleept, geeft het een tijd die past bij zijn nieuwe plek.
   final int at;
 
   /// Hoe vaak het op de lijst is gezet. Wat je vaak koopt, staat bovenaan de suggesties.
@@ -49,6 +50,17 @@ class Item {
         done: m['done'] as bool? ?? false,
         at: (m['at'] as num? ?? 0).toInt(),
         uses: (m['uses'] as num? ?? 1).toInt(),
+      );
+
+  Item movedTo(int at) => Item(
+        id: id,
+        shop: shop,
+        name: name,
+        emoji: emoji,
+        qty: qty,
+        done: done,
+        at: at,
+        uses: uses,
       );
 
   Map<String, Object?> toMap() => {

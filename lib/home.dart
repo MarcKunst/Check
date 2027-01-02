@@ -293,7 +293,22 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
         ),
       SliverPadding(
         padding: const EdgeInsets.only(top: 6),
-        sliver: SliverList.builder(itemCount: open.length, itemBuilder: (_, i) => row(open[i])),
+        sliver: SliverReorderableList(
+          itemCount: open.length,
+          onReorderStart: (_) => HapticFeedback.mediumImpact(),
+          onReorderItem: (from, to) => store.move(open, from, to),
+          proxyDecorator: (child, _, _) => Material(
+            color: Theme.of(context).colorScheme.surfaceContainer,
+            elevation: 6,
+            borderRadius: BorderRadius.circular(14),
+            child: child,
+          ),
+          itemBuilder: (_, i) => ReorderableDelayedDragStartListener(
+            key: ValueKey(open[i].id),
+            index: i,
+            child: Material(type: MaterialType.transparency, child: row(open[i])),
+          ),
+        ),
       ),
       if (bought.isNotEmpty)
         SliverToBoxAdapter(
@@ -482,33 +497,10 @@ class _Row extends StatelessWidget {
     final ink = done ? scheme.onSurfaceVariant : scheme.onSurface;
     return InkWell(
       onTap: onTap,
-      onLongPress: onEdit,
       excludeFromSemantics: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
         child: Row(children: [
-          Semantics(
-            button: true,
-            label: 'Wijzigen: ${item.name}',
-            excludeSemantics: true,
-            onTap: onEdit,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(14),
-              onTap: onEdit,
-              child: SizedBox(
-                width: 52,
-                height: 52,
-                child: Center(
-                  child: Opacity(
-                    opacity: done ? .5 : 1,
-                    child: Text(emoji,
-                        textScaler: TextScaler.noScaling,
-                        style: const TextStyle(fontSize: 27, height: 1.2)),
-                  ),
-                ),
-              ),
-            ),
-          ),
           Expanded(
             child: Semantics(
               button: true,
@@ -516,9 +508,20 @@ class _Row extends StatelessWidget {
                   '${item.qty.isEmpty ? '' : ', ${item.qty}'}',
               excludeSemantics: true,
               onTap: onTap,
-              onLongPress: onEdit,
               child: Row(children: [
-                const SizedBox(width: 6, height: 52),
+                SizedBox(
+                  width: 52,
+                  height: 52,
+                  child: Center(
+                    child: Opacity(
+                      opacity: done ? .5 : 1,
+                      child: Text(emoji,
+                          textScaler: TextScaler.noScaling,
+                          style: const TextStyle(fontSize: 27, height: 1.2)),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 6),
                 Expanded(
                   child: Text.rich(
                     TextSpan(children: [
@@ -532,27 +535,46 @@ class _Row extends StatelessWidget {
                         ),
                       ),
                       if (item.qty.isNotEmpty)
-                        TextSpan(text: '   ${item.qty}', style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+                        TextSpan(
+                            text: '   ${item.qty}',
+                            style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
                     ]),
                   ),
                 ),
-                const SizedBox(width: 10),
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 160),
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(
-                    color: done ? color.withValues(alpha: .55) : Colors.transparent,
-                    borderRadius: BorderRadius.circular(9),
-                    border: Border.all(
-                        width: 2, color: done ? Colors.transparent : scheme.onSurfaceVariant),
-                  ),
-                  child: done
-                      ? const Icon(Icons.check_rounded, size: 20, color: Colors.white)
-                      : null,
-                ),
-                const SizedBox(width: 8),
               ]),
+            ),
+          ),
+          Semantics(
+            button: true,
+            label: 'Wijzigen: ${item.name}',
+            excludeSemantics: true,
+            onTap: onEdit,
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onEdit,
+              child: SizedBox.square(
+                dimension: 48,
+                child: Icon(Icons.edit_outlined,
+                    size: 20, color: scheme.onSurfaceVariant.withValues(alpha: .8)),
+              ),
+            ),
+          ),
+          // Hoort bij de regel: erop tikken vinkt af.
+          ExcludeSemantics(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 160),
+              margin: const EdgeInsets.only(left: 2, right: 8),
+              width: 28,
+              height: 28,
+              decoration: BoxDecoration(
+                color: done ? color.withValues(alpha: .55) : Colors.transparent,
+                borderRadius: BorderRadius.circular(9),
+                border: Border.all(
+                    width: 2, color: done ? Colors.transparent : scheme.onSurfaceVariant),
+              ),
+              child: done
+                  ? const Icon(Icons.check_rounded, size: 20, color: Colors.white)
+                  : null,
             ),
           ),
         ]),

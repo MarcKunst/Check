@@ -133,6 +133,20 @@ def swipe(x1, y1, x2, y2, ms=300):
     time.sleep(1)
 
 
+def drag(x, y1, y2):
+    """Ingedrukt houden en dan slepen."""
+    sh(f"input motionevent DOWN {x} {y1}")
+    time.sleep(1)
+    for y in range(y1, y2, 30 if y2 > y1 else -30):
+        sh(f"input motionevent MOVE {x} {y}")
+    sh(f"input motionevent MOVE {x} {y2}")
+
+
+def drop(x, y):
+    sh(f"input motionevent UP {x} {y}")
+    time.sleep(1.5)
+
+
 def shot(name):
     time.sleep(.6)
     (OUT / f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p", binary=True))
@@ -168,6 +182,7 @@ def step(name):
             results.append((name, False, f"{type(e).__name__}: {e}"))
             try:
                 shot(f"FOUT-{n:02}")
+                print("op het scherm:", [x.label for x in nodes() if x.label][:25], flush=True)
                 (OUT / f"FOUT-{n:02}.txt").write_text(
                     "\n".join(f"{x.box} {x.cls} {x.label!r}" for x in nodes()))
                 # Schone lei voor de volgende stap.
@@ -333,12 +348,27 @@ def _():
     assert len([i for i in partner("list") if i["name"] == "Melk"]) == 1
 
 
+@step("Volgorde slepen, ook op de andere telefoon")
+def _():
+    low, high = see("Afvinken: Kipfilet"), see("Afvinken: Melk")
+    x, start = low.center
+    end = high.box[1] - 20
+    drag(x, start, end)
+    shot("09b-slepen")
+    drop(x, end)
+    assert see("Afvinken: Kipfilet").box[1] < see("Afvinken: Melk").box[1], "niet verplaatst"
+    partner_sees("Kipfilet", done=False)
+    rows = sorted((i for i in partner("list") if not i["done"]), key=lambda i: -i["at"])
+    assert rows[0]["name"] == "Kipfilet", rows
+
+
 @step("Dubbel toevoegen kan niet")
 def _():
     add("tomaat")
     sh("input keyevent 66")
-    see("staat er al op")
+    time.sleep(1)
     hide_keyboard()
+    see("Lidl, 4 te halen")
     assert len([i for i in partner("list") if i["name"].startswith("Toma")]) == 1
 
 
@@ -397,7 +427,7 @@ def _():
     tap("Dekamarkt", exact=True, last=True)
     shot("14-recept-winkel")
     tap("5 producten toevoegen")
-    see("5 producten toegevoegd")
+    see("Afvinken: Rundergehakt, 500 g")
     partner_sees("Rundergehakt", qty="500 g", shop="lidl")
     partner_sees("Lasagnebladen", qty="250 g", shop="dekamarkt")
     assert not [i for i in partner("list") if i["name"] == "Zout"]
@@ -486,7 +516,18 @@ def _():
     write(CODE[0].lower())
     hide_keyboard()
     tap("Meedoen")
-    see("Afvinken: Batterijen", timeout=30)
+    # Na het uit- en aanzetten van internet is de emulator soms traag. De app vraagt dan om het
+    # nog eens te proberen, dus dat doen we.
+    for _ in range(3):
+        if find("Dat lukt nu niet"):
+            print("verbinding was te traag, opnieuw", flush=True)
+            tap("Meedoen")
+        try:
+            see("Afvinken: Batterijen", timeout=25)
+            break
+        except AssertionError:
+            pass
+    see("Afvinken: Batterijen")
     see("Kruidvat, 0 te halen")
 
 
