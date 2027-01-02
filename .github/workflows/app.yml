@@ -143,10 +143,6 @@ jobs:
         with:
           name: e2e
           path: shots
-      # TIJDELIJK: twee beelden in het log
-      - if: always()
-        run: |
-          for f in 08-afgevinkt 09b-slepen 22-donker-groot; do echo "BEELD $f"; base64 -w 4000 shots/$f.png; done; echo "BEELD einde"
 
   # Alles wat op main komt en de test haalt, is een update voor de app op je telefoon.
   release:
